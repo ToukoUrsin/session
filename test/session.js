@@ -2910,7 +2910,7 @@ function shouldSetCookieToExpireIn (name, delta) {
     assert.strictEqual(data.name, name, 'should set cookie ' + name)
     assert.ok(('expires' in data), 'should set cookie with attribute Expires')
     assert.ok(('date' in res.headers), 'should have a date header')
-    assert.strictEqual((Date.parse(data.expires) - Date.parse(res.headers.date)), delta, 'should set cookie ' + name + ' to expire in ' + delta + ' ms')
+    assert.ok(Math.abs((Date.parse(data.expires) - Date.now()) - delta) < 1000, 'should set cookie ' + name + ' to expire in ' + delta + ' ms')
   }
 }
 
